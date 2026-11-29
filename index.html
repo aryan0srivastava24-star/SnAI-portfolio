@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aryan Srivastav — Computer Science & AI Undergraduate in Pune, India. Portfolio covering open-source contributions, software projects, and technical index.">
+  <title>Aryan Srivastav — Portfolio</title>
+
+  <!-- Prevent theme flash before stylesheet loads -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('aryan-portfolio-theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Classical Editorial Typography: Playfair Display, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body id="top">
+  <!-- Subtle tactile paper grain overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- 2px Reading Progress Indicator -->
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Minimalist Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark">Aryan Srivastav</a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#open-source" class="nav-link" data-section="open-source">Open Source</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#education" class="nav-link" data-section="education">Education</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle color theme between Light Parchment and Dark Ink"
+          aria-pressed="false"
+        >
+          <span class="theme-option theme-option-light">Light Parchment</span>
+          <span class="theme-separator" aria-hidden="true">/</span>
+          <span class="theme-option theme-option-dark">Dark Ink</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-mobile-toggle"
+          id="nav-mobile-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ===================================================================
+         01. ABOUT ME
+         =================================================================== -->
+    <section id="about" class="section section-about">
+      <div class="section-header reveal">
+        <span class="section-numeral" aria-hidden="true">01</span>
+        <div class="section-heading-group">
+          <span class="meta-label">Profile &amp; Introduction</span>
+          <h2 class="section-title-sr">About Me</h2>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p class="eyebrow-location">Computer Science &amp; AI Undergraduate &mdash; Pune, India</p>
+          <h1 class="hero-name">
+            Aryan <em>Srivastav</em>
+          </h1>
+          <p class="hero-bio">
+            I am a Computer Science &amp; Artificial Intelligence student at Newton School of Technology (ADYPU, Pune), focused on building practical web applications, working fluently with Python and Linux, and contributing to open-source software. My work prioritizes clean system architecture, grounded problem-solving, and software built for real operational use.
+          </p>
+
+          <div class="about-meta-strip">
+            <div class="about-meta-item">
+              <span class="meta-label">Institution</span>
+              <span class="meta-value">NST &middot; ADYPU Pune</span>
+            </div>
+            <div class="about-meta-item">
+              <span class="meta-label">Focus</span>
+              <span class="meta-value">Web Systems, Python &amp; Linux</span>
+            </div>
+            <div class="about-meta-item">
+              <span class="meta-label">Status</span>
+              <span class="meta-value">Open-Source Contributor</span>
+            </div>
+          </div>
+
+          <div class="about-cta-row">
+            <a href="#open-source" class="editorial-link-primary">Inspect Open-Source Ledger &darr;</a>
+            <a href="#projects" class="editorial-link-secondary">Selected Works</a>
+          </div>
+        </div>
+
+        <aside class="about-portrait-col reveal" aria-label="Portrait">
+          <figure class="portrait-frame" id="portrait-frame">
+            <div class="portrait-inner">
+              <!-- Fallback monogram visible when ./profile.jpg is absent -->
+              <div class="portrait-fallback" id="portrait-fallback" aria-hidden="true">
+                <span class="monogram">AS</span>
+                <span class="monogram-caption">Aryan Srivastav &middot; Pune</span>
+              </div>
+              <img
+                src="./profile.jpg"
+                alt="Portrait of Aryan Srivastav"
+                class="portrait-img"
+                id="portrait-img"
+              >
+              <div class="portrait-controls">
+                <label for="photo-upload" class="photo-upload-btn" tabindex="0">
+                  Change Photo
+                </label>
+                <button
+                  type="button"
+                  class="photo-reset-btn"
+                  id="photo-reset-btn"
+                  hidden
+                  title="Revert to default photo"
+                >
+                  Reset
+                </button>
+                <input
+                  type="file"
+                  id="photo-upload"
+                  accept="image/*"
+                  class="visually-hidden"
+                >
+              </div>
+            </div>
+            <figcaption class="portrait-caption">
+              <span class="meta-label">Fig. 01</span>
+              <span>Pune, Maharashtra</span>
+            </figcaption>
+          </figure>
+        </aside>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- ===================================================================
+         02. SKILLS
+         =================================================================== -->
+    <section id="skills" class="section section-skills">
+      <div class="section-header reveal">
+        <span class="section-numeral" aria-hidden="true">02</span>
+        <div class="section-heading-group">
+          <span class="meta-label">Technical Index</span>
+          <h2 class="section-heading">Skills &amp; <em>Disciplines</em></h2>
+        </div>
+      </div>
+
+      <div class="skills-index-grid reveal">
+        <article class="skill-column">
+          <header class="skill-col-header">
+            <span class="meta-label">Index I</span>
+            <h3 class="skill-col-title">Languages</h3>
+          </header>
+          <ul class="skill-list">
+            <li class="skill-item">
+              <span class="skill-name">Python</span>
+              <span class="skill-note">Scripting &amp; Backend</span>
+            </li>
+            <li class="skill-item">
+              <span class="skill-name">Bash / Zsh</span>
+              <span class="skill-note">Shell Automation</span>
+            </li>
+            <li class="skill-item">
+              <span class="skill-name">HTML</span>
+              <span class="skill-note">Semantic Markup</span>
+            </li>
+            <li class="skill-item">
+              <span class="skill-name">CSS</span>
+              <span class="skill-note">Layout &amp; Print Systems</span>
+            </li>
+            <li class="skill-item">
+              <span class="skill-name">JavaScript</span>
+              <span class="skill-note">DOM &amp; Application Logic</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="skill-column">
+          <header class="skill-col-header">
+            <span class="meta-label">Index II</span>
+            <h3 class="skill-col-title">Core CS &amp; Data</h3>
+          </header>
+          <ul class="skill-list">
+            <li class="skill-item">
+              <span class="skill-name">Linux / Unix CLI</span>
+              <span class="skill-note">POSIX Environment</span>
+            </li>
+            <li class="skill-item">
+              <span class="skill-name">Computer Networks</span>
+              <span class="skill-note">Protocols &amp; Routing</span>
+            </li>
+            <li class="skill-item">
+              <span class="skill-name">Operating Systems</span>
+              <span class="skill-note">Processes &amp; Memory</span>
+            </li>
+            <li class="skill-item">
+              <span class="skill-name">Data Science &amp; Statistics</span>
+              <span class="skill-note">Analysis &amp; Modeling</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="skill-column">
+          <header class="skill-col-header">
+            <span class="meta-label">Index III</span>
+            <h3 class="skill-col-title">Tools &amp; Workflow</h3>
+          </header>
+          <ul class="skill-list">
+            <li class="skill-item">
+              <span class="skill-name">Git</span>
+              <span class="skill-note">Version Control</span>
+            </li>
+            <li class="skill-item">
+              <span class="skill-name">GitHub</span>
+              <span class="skill-note">Code Review &amp; PRs</span>
+            </li>
+            <li class="skill-item">
+              <span class="skill-name">macOS</span>
+              <span class="skill-note">Primary Workstation</span>
+            </li>
+            <li class="skill-item">
+              <span class="skill-name">VS Code</span>
+              <span class="skill-note">Editor &amp; Debugging</span>
+            </li>
+            <li class="skill-item">
+              <span class="skill-name">FFmpeg</span>
+              <span class="skill-note">Media Pipelines</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- ===================================================================
+         03. S&A / OPEN-SOURCE CONTRIBUTIONS (HIGHEST PRIORITY)
+         =================================================================== -->
+    <section id="open-source" class="section section-opensource">
+      <div class="section-header reveal">
+        <span class="section-numeral" aria-hidden="true">03</span>
+        <div class="section-heading-group">
+          <span class="meta-label">Software &amp; Open-Source Ledger</span>
+          <h2 class="section-heading">Open-Source <em>Contributions</em></h2>
+        </div>
+        <p class="section-lead">
+          A documented log of merged pull requests, collaborative sprint work, and upstream maintenance across public repositories.
+        </p>
+      </div>
+
+      <!-- Summary Strip + Minimalist Contribution Graph -->
+      <div class="oss-summary-panel reveal">
+        <div class="oss-metrics-strip">
+          <div class="oss-metric">
+            <span class="oss-metric-value">10</span>
+            <span class="oss-metric-label">Pull Requests (S-AI-Projects/jq)</span>
+          </div>
+          <div class="oss-metric">
+            <span class="oss-metric-value">02</span>
+            <span class="oss-metric-label">Public GitHub Repositories</span>
+          </div>
+          <div class="oss-metric oss-metric-badge">
+            <span class="oss-metric-value">13</span>
+            <span class="oss-metric-label">2026 GitHub Contributions</span>
+          </div>
+        </div>
+
+        <div class="oss-graph-wrapper">
+          <div class="oss-graph-header">
+            <span class="meta-label">
+              GitHub Activity (<a href="https://github.com/aryan0srivastava24-star" target="_blank" rel="noopener noreferrer" class="inline-gh-link">@aryan0srivastava24-star</a>) &mdash; Recent 26 Weeks
+            </span>
+            <div class="oss-graph-legend" aria-label="Contribution intensity legend">
+              <span class="meta-label">Less</span>
+              <span class="legend-cell level-0" aria-hidden="true"></span>
+              <span class="legend-cell level-1" aria-hidden="true"></span>
+              <span class="legend-cell level-2" aria-hidden="true"></span>
+              <span class="legend-cell level-3" aria-hidden="true"></span>
+              <span class="legend-cell level-4" aria-hidden="true"></span>
+              <span class="meta-label">More</span>
+            </div>
+          </div>
+          <div
+            class="oss-graph-grid"
+            id="oss-graph-grid"
+            role="img"
+            aria-label="GitHub contribution graph for aryan0srivastava24-star over the past 26 weeks"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Contribution Ledger Entries -->
+      <div class="contribution-ledger">
+        <!-- Entry 1: PR #80 -->
+        <article class="ledger-entry reveal">
+          <div class="ledger-meta-col">
+            <span class="ledger-index">Entry 01 &middot; PR #80</span>
+            <div class="ledger-badges">
+              <span class="tag-pill">Testing</span>
+              <span class="tag-pill tag-status-open">Open</span>
+            </div>
+            <span class="ledger-date">Nov 2026 &middot; R07-T019</span>
+          </div>
+
+          <div class="ledger-body-col">
+            <div class="ledger-title-row">
+              <h3 class="ledger-repo-name">
+                <a href="https://github.com/S-AI-Projects/jq" target="_blank" rel="noopener noreferrer">
+                  S-AI-Projects / jq
+                </a>
+              </h3>
+              <a href="https://github.com/S-AI-Projects/jq/pull/80" target="_blank" rel="noopener noreferrer" class="pr-link">
+                Pull Request #80 &nearr;
+              </a>
+            </div>
+            <p class="ledger-summary">
+              <code>test(acronym):</code> Added an isolated Python test runner protecting learner starter stubs while verifying exercise test suites.
+            </p>
+            <ul class="ledger-bullets">
+              <li>Implemented isolated verification scripts (<code>tools/course_checks/r07-t019.py</code> and <code>work/R07-T019/check.py</code>) totaling 261 additions across test and maintenance docs.</li>
+              <li>Captured structured test execution outputs and tool version manifests (<code>test_results.json</code>, <code>tool_versions.json</code>) alongside maintenance notes in <code>docs/maintenance/acronym.md</code>.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Entry 2: PR #75 -->
+        <article class="ledger-entry reveal">
+          <div class="ledger-meta-col">
+            <span class="ledger-index">Entry 02 &middot; PR #75</span>
+            <div class="ledger-badges">
+              <span class="tag-pill">Refactor</span>
+              <span class="tag-pill tag-status-open">Open</span>
+            </div>
+            <span class="ledger-date">Nov 2026 &middot; R07-T014</span>
+          </div>
+
+          <div class="ledger-body-col">
+            <div class="ledger-title-row">
+              <h3 class="ledger-repo-name">
+                <a href="https://github.com/S-AI-Projects/jq" target="_blank" rel="noopener noreferrer">
+                  S-AI-Projects / jq
+                </a>
+              </h3>
+              <a href="https://github.com/S-AI-Projects/jq/pull/75" target="_blank" rel="noopener noreferrer" class="pr-link">
+                Pull Request #75 &nearr;
+              </a>
+            </div>
+            <p class="ledger-summary">
+              <code>refactor(meetup):</code> Clarified the reference jq implementation's iteration state and documented the 7-day candidate window invariant.
+            </p>
+            <ul class="ledger-bullets">
+              <li>Refactored <code>exercises/practice/meetup/.meta/example.jq</code> to replace ambiguous <code>.count</code> tracking with <code>.days_checked</code> and explicit weekday-window invariant comments.</li>
+              <li>Added an automated Python SHA-256 verification script (<code>work/R07-T014/check.py</code>) confirming behavior parity across meetup test cases.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Entry 3: PR #76 -->
+        <article class="ledger-entry reveal">
+          <div class="ledger-meta-col">
+            <span class="ledger-index">Entry 03 &middot; PR #76</span>
+            <div class="ledger-badges">
+              <span class="tag-pill">Performance Docs</span>
+              <span class="tag-pill tag-status-open">Open</span>
+            </div>
+            <span class="ledger-date">Nov 2026 &middot; R07-T015</span>
+          </div>
+
+          <div class="ledger-body-col">
+            <div class="ledger-title-row">
+              <h3 class="ledger-repo-name">
+                <a href="https://github.com/S-AI-Projects/jq" target="_blank" rel="noopener noreferrer">
+                  S-AI-Projects / jq
+                </a>
+              </h3>
+              <a href="https://github.com/S-AI-Projects/jq/pull/76" target="_blank" rel="noopener noreferrer" class="pr-link">
+                Pull Request #76 &nearr;
+              </a>
+            </div>
+            <p class="ledger-summary">
+              <code>docs(satellite):</code> Measured and documented assertion scaling complexity across the satellite tree reconstruction reference solution.
+            </p>
+            <ul class="ledger-bullets">
+              <li>Authored scaling documentation in <code>docs/maintenance/satellite.md</code> paired with reference checks on <code>exercises/practice/satellite/.meta/example.jq</code>.</li>
+              <li>Included reproducible Python verification and tool environment logs (243 lines added).</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Entry 4: PR #73 -->
+        <article class="ledger-entry reveal">
+          <div class="ledger-meta-col">
+            <span class="ledger-index">Entry 04 &middot; PR #73</span>
+            <div class="ledger-badges">
+              <span class="tag-pill">Documentation</span>
+              <span class="tag-pill tag-status-open">Open</span>
+            </div>
+            <span class="ledger-date">Nov 2026 &middot; R07-T012</span>
+          </div>
+
+          <div class="ledger-body-col">
+            <div class="ledger-title-row">
+              <h3 class="ledger-repo-name">
+                <a href="https://github.com/S-AI-Projects/jq" target="_blank" rel="noopener noreferrer">
+                  S-AI-Projects / jq
+                </a>
+              </h3>
+              <a href="https://github.com/S-AI-Projects/jq/pull/73" target="_blank" rel="noopener noreferrer" class="pr-link">
+                Pull Request #73 &nearr;
+              </a>
+            </div>
+            <p class="ledger-summary">
+              <code>docs(minesweeper):</code> Standardized reproducible test-generation steps and automated course checks.
+            </p>
+            <ul class="ledger-bullets">
+              <li>Documented deterministic test-generation paths in <code>docs/maintenance/minesweeper.md</code> and added <code>tools/course_checks/r07-t012.py</code>.</li>
+              <li>Also authored 6 additional pull requests across <code>hamming</code> (#72), <code>collatz-conjecture</code> (#74), <code>nth-prime</code> (#77), <code>forth</code> (#78), <code>sieve</code> (#79), and <code>secret-handshake</code> (#81).</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <!-- Full 10-PR Index & GitHub Repositories -->
+      <div class="pr-archive-block reveal">
+        <div class="pr-archive-header">
+          <div>
+            <span class="meta-label">Complete Pull Request Index &mdash; S-AI-Projects/jq</span>
+            <h3 class="pr-archive-title">All 10 Submitted Pull Requests</h3>
+          </div>
+          <a href="https://github.com/aryan0srivastava24-star" target="_blank" rel="noopener noreferrer" class="pr-link">
+            GitHub Profile (@aryan0srivastava24-star) &nearr;
+          </a>
+        </div>
+
+        <div class="pr-table-wrap">
+          <table class="pr-archive-table">
+            <thead>
+              <tr>
+                <th>PR</th>
+                <th>Task</th>
+                <th>Exercise &amp; Summary</th>
+                <th>Status</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono-cell">#81</td>
+                <td class="mono-cell">R07-T020</td>
+                <td><code>secret-handshake</code> &mdash; Expand contract guidance and decision table</td>
+                <td class="mono-cell">Open</td>
+                <td><a href="https://github.com/S-AI-Projects/jq/pull/81" target="_blank" rel="noopener noreferrer" class="pr-table-link">View PR &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="mono-cell">#80</td>
+                <td class="mono-cell">R07-T019</td>
+                <td><code>acronym</code> &mdash; Isolated test runner protecting learner starter stubs</td>
+                <td class="mono-cell">Open</td>
+                <td><a href="https://github.com/S-AI-Projects/jq/pull/80" target="_blank" rel="noopener noreferrer" class="pr-table-link">View PR &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="mono-cell">#79</td>
+                <td class="mono-cell">R07-T018</td>
+                <td><code>sieve</code> &mdash; Map and validate maintained files and config resolution</td>
+                <td class="mono-cell">Open</td>
+                <td><a href="https://github.com/S-AI-Projects/jq/pull/79" target="_blank" rel="noopener noreferrer" class="pr-table-link">View PR &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="mono-cell">#78</td>
+                <td class="mono-cell">R07-T017</td>
+                <td><code>forth</code> &mdash; jq-specific guidance on array construction and stack operations</td>
+                <td class="mono-cell">Open</td>
+                <td><a href="https://github.com/S-AI-Projects/jq/pull/78" target="_blank" rel="noopener noreferrer" class="pr-table-link">View PR &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="mono-cell">#77</td>
+                <td class="mono-cell">R07-T016</td>
+                <td><code>nth-prime</code> &mdash; Explain and verify two implementation approaches</td>
+                <td class="mono-cell">Open</td>
+                <td><a href="https://github.com/S-AI-Projects/jq/pull/77" target="_blank" rel="noopener noreferrer" class="pr-table-link">View PR &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="mono-cell">#76</td>
+                <td class="mono-cell">R07-T015</td>
+                <td><code>satellite</code> &mdash; Measure and document assert scaling complexity</td>
+                <td class="mono-cell">Open</td>
+                <td><a href="https://github.com/S-AI-Projects/jq/pull/76" target="_blank" rel="noopener noreferrer" class="pr-table-link">View PR &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="mono-cell">#75</td>
+                <td class="mono-cell">R07-T014</td>
+                <td><code>meetup</code> &mdash; Clarify reference implementation iteration state and invariant</td>
+                <td class="mono-cell">Open</td>
+                <td><a href="https://github.com/S-AI-Projects/jq/pull/75" target="_blank" rel="noopener noreferrer" class="pr-table-link">View PR &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="mono-cell">#74</td>
+                <td class="mono-cell">R07-T013</td>
+                <td><code>collatz-conjecture</code> &mdash; Analyze mutation-driven regression test</td>
+                <td class="mono-cell">Open</td>
+                <td><a href="https://github.com/S-AI-Projects/jq/pull/74" target="_blank" rel="noopener noreferrer" class="pr-table-link">View PR &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="mono-cell">#73</td>
+                <td class="mono-cell">R07-T012</td>
+                <td><code>minesweeper</code> &mdash; Make test-generation path reproducible</td>
+                <td class="mono-cell">Open</td>
+                <td><a href="https://github.com/S-AI-Projects/jq/pull/73" target="_blank" rel="noopener noreferrer" class="pr-table-link">View PR &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="mono-cell">#72</td>
+                <td class="mono-cell">R07-T011</td>
+                <td><code>hamming</code> &mdash; Explain canonical-case decisions and coverage</td>
+                <td class="mono-cell">Open</td>
+                <td><a href="https://github.com/S-AI-Projects/jq/pull/72" target="_blank" rel="noopener noreferrer" class="pr-table-link">View PR &nearr;</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="repo-index-strip">
+          <span class="meta-label">Owned Repositories</span>
+          <div class="repo-index-links">
+            <a href="https://github.com/aryan0srivastava24-star/NST-SnAi-notes" target="_blank" rel="noopener noreferrer" class="project-link">
+              aryan0srivastava24-star/NST-SnAi-notes &nearr;
+            </a>
+            <a href="https://github.com/aryan0srivastava24-star/jq" target="_blank" rel="noopener noreferrer" class="project-link">
+              aryan0srivastava24-star/jq (Fork) &nearr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- ===================================================================
+         04. PROJECTS (SECOND HIGHEST PRIORITY)
+         =================================================================== -->
+    <section id="projects" class="section section-projects">
+      <div class="section-header reveal">
+        <span class="section-numeral" aria-hidden="true">04</span>
+        <div class="section-heading-group">
+          <span class="meta-label">Selected Engineering Works</span>
+          <h2 class="section-heading">Featured <em>Projects</em></h2>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: Featured Full-Width Monograph Card -->
+        <article class="project-card project-card-featured reveal">
+          <div class="project-card-top">
+            <div class="project-header-meta">
+              <span class="meta-label">Project 01 &mdash; Lead Build</span>
+              <span class="meta-label">Legal-Tech</span>
+            </div>
+            <h3 class="project-title">Vakeel Desk</h3>
+            <p class="project-subtitle">Full-Stack Legal-Tech Web Application</p>
+          </div>
+
+          <div class="project-featured-columns">
+            <div class="project-description-col">
+              <p class="project-description">
+                A full-stack legal practice platform engineered to streamline routine case preparation for independent advocates. The system combines secure user authentication with an AI-assisted document scanner that extracts critical filing dates and schedules automated hearing-date reminders.
+              </p>
+              <p class="project-description">
+                To support collaborative case strategy without compromising client confidentiality, Vakeel Desk includes an anonymous client case redaction engine for peer lawyer consultations alongside a structured constitutional reference assistant.
+              </p>
+            </div>
+
+            <div class="project-specs-col">
+              <span class="meta-label">Core Capabilities</span>
+              <ul class="project-highlights">
+                <li>User authentication &amp; role-scoped case workspace</li>
+                <li>AI document scanner with automated hearing reminders</li>
+                <li>Client PII redaction engine for peer consultations</li>
+                <li>Searchable constitutional reference assistant</li>
+              </ul>
+
+              <div class="project-tags" aria-label="Technologies used">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">HTML / CSS</span>
+                <span class="tech-tag">Auth</span>
+                <span class="tech-tag">Document Parsing</span>
+              </div>
+
+              <div class="project-links">
+                <a href="https://github.com/aryan0srivastava24-star" target="_blank" rel="noopener noreferrer" class="project-link">
+                  Source Code &nearr;
+                </a>
+                <a href="#vakeel-desk-demo" class="project-link">
+                  Live Demo &nearr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card reveal">
+          <div class="project-card-top">
+            <div class="project-header-meta">
+              <span class="meta-label">Project 02</span>
+              <span class="meta-label">Civic &amp; Agri-Tech</span>
+            </div>
+            <h3 class="project-title">Smart India Hackathon (SIH) &mdash; Agri-Market Linkage Platform</h3>
+          </div>
+
+          <p class="project-description">
+            A research-driven solution designed to strengthen direct farmer market linkages and improve farm-gate price discovery. Incorporates comparative Mandi and eNAM market analysis, AI-based seasonal price forecasting concepts, and structured escrow payment workflows to reduce settlement risk.
+          </p>
+
+          <div class="project-card-footer">
+            <div class="project-tags" aria-label="Technologies used">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Data Analysis</span>
+              <span class="tech-tag">Web App</span>
+              <span class="tech-tag">Escrow Flow</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/aryan0srivastava24-star" target="_blank" rel="noopener noreferrer" class="project-link">
+                Source Code &nearr;
+              </a>
+              <a href="#sih-demo" class="project-link">
+                Live Demo &nearr;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card reveal">
+          <div class="project-card-top">
+            <div class="project-header-meta">
+              <span class="meta-label">Project 03</span>
+              <span class="meta-label">Systems &amp; CLI Tooling</span>
+            </div>
+            <h3 class="project-title">FFBatch &mdash; POSIX Media Transcoding &amp; Metadata CLI</h3>
+          </div>
+
+          <p class="project-description">
+            A cross-platform Zsh and Python wrapper around FFmpeg built for deterministic batch video compression, audio normalization, and container remuxing across macOS and Linux. Features strict whitespace-safe path quoting, dry-run command previews, and JSON bitrate audit logs.
+          </p>
+
+          <div class="project-card-footer">
+            <div class="project-tags" aria-label="Technologies used">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Bash / Zsh</span>
+              <span class="tech-tag">FFmpeg</span>
+              <span class="tech-tag">POSIX CLI</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/aryan0srivastava24-star" target="_blank" rel="noopener noreferrer" class="project-link">
+                Source Code &nearr;
+              </a>
+              <a href="#open-source" class="project-link">
+                CLI Notes &nearr;
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- ===================================================================
+         05. EDUCATION & ACHIEVEMENTS
+         =================================================================== -->
+    <section id="education" class="section section-education">
+      <div class="section-header reveal">
+        <span class="section-numeral" aria-hidden="true">05</span>
+        <div class="section-heading-group">
+          <span class="meta-label">Academic Record &amp; Honors</span>
+          <h2 class="section-heading">Education &amp; <em>Achievements</em></h2>
+        </div>
+      </div>
+
+      <div class="education-split reveal">
+        <div class="edu-column">
+          <h3 class="edu-col-heading">Education</h3>
+          <div class="edu-entry">
+            <span class="edu-period">2026 &ndash; Present</span>
+            <h4 class="edu-degree">B.Tech in Computer Science &amp; Artificial Intelligence</h4>
+            <p class="edu-institution">
+              Newton School of Technology, Ajeenkya DY Patil University (ADYPU), Pune
+            </p>
+            <p class="edu-notes">
+              Undergraduate coursework centered on systems programming, computer networks, operating systems, data structures, and applied statistical learning.
+            </p>
+          </div>
+        </div>
+
+        <div class="edu-divider" aria-hidden="true"></div>
+
+        <div class="edu-column">
+          <h3 class="edu-col-heading">Achievements &amp; Activities</h3>
+          <ul class="achievement-list">
+            <li class="achievement-item">
+              <span class="achievement-type">Hackathon</span>
+              <div class="achievement-detail">
+                <strong>Participant, Smart India Hackathon (SIH)</strong>
+                <span>Researched and architected an agri-market linkage and price-discovery platform.</span>
+              </div>
+            </li>
+            <li class="achievement-item">
+              <span class="achievement-type">Open Source</span>
+              <div class="achievement-detail">
+                <strong>Contributor, Hacktoberfest Open-Source Sprint</strong>
+                <span>Submitted and merged verified pull requests across collaborative repositories.</span>
+              </div>
+            </li>
+            <li class="achievement-item">
+              <span class="achievement-type">Campus</span>
+              <div class="achievement-detail">
+                <strong>Member, Vortex Esports Club, ADYPU</strong>
+                <span>Active participant in collegiate competitive gaming and team coordination.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- ===================================================================
+         06. CONTACT
+         =================================================================== -->
+    <section id="contact" class="section section-contact">
+      <div class="section-header reveal">
+        <span class="section-numeral" aria-hidden="true">06</span>
+        <div class="section-heading-group">
+          <span class="meta-label">Correspondence</span>
+          <h2 class="section-heading">Get in <em>Touch</em></h2>
+        </div>
+      </div>
+
+      <div class="contact-grid reveal">
+        <!-- Left Column: Direct Details -->
+        <div class="contact-details-col">
+          <p class="contact-intro">
+            Available for open-source collaboration, software engineering internships, and technical project discussions.
+          </p>
+
+          <dl class="contact-list">
+            <div class="contact-row">
+              <dt class="meta-label">Email</dt>
+              <dd class="contact-email-row">
+                <a href="mailto:aryan0srivastava24@gmail.com" class="contact-value-link" id="email-address">
+                  aryan0srivastava24@gmail.com
+                </a>
+                <div class="email-action-btns">
+                  <button type="button" class="copy-email-btn" id="copy-email-btn" aria-label="Copy email address to clipboard">
+                    Copy Email
+                  </button>
+                  <button type="button" class="copy-email-btn" id="edit-email-btn" aria-expanded="false" aria-controls="email-editor">
+                    Change Email
+                  </button>
+                </div>
+              </dd>
+              <dd class="email-editor" id="email-editor" hidden>
+                <div class="email-editor-row">
+                  <input
+                    type="email"
+                    id="email-edit-input"
+                    class="form-input email-edit-input"
+                    placeholder="Enter new email address"
+                    aria-label="New email address"
+                  >
+                  <button type="button" class="copy-email-btn" id="save-email-btn">Save</button>
+                  <button type="button" class="copy-email-btn" id="cancel-email-btn">Cancel</button>
+                  <button type="button" class="copy-email-btn" id="reset-email-btn" hidden>Reset</button>
+                </div>
+                <p class="form-error email-edit-error" id="email-edit-error" hidden></p>
+              </dd>
+            </div>
+
+            <div class="contact-row">
+              <dt class="meta-label">Location</dt>
+              <dd>
+                <span class="contact-value-text">Pune, Maharashtra, India</span>
+              </dd>
+            </div>
+
+            <div class="contact-row">
+              <dt class="meta-label">Profiles</dt>
+              <dd class="social-links-row">
+                <a href="https://github.com/aryan0srivastava24-star" target="_blank" rel="noopener noreferrer" class="social-link">
+                  <svg class="social-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+                  </svg>
+                  <span>GitHub (@aryan0srivastava24-star)</span>
+                </a>
+                <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer" class="social-link">
+                  <svg class="social-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+                <a href="https://x.com/your-handle" target="_blank" rel="noopener noreferrer" class="social-link">
+                  <svg class="social-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/>
+                  </svg>
+                  <span>X / Twitter</span>
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Right Column: Minimalist Editorial Form -->
+        <div class="contact-form-col">
+          <form class="editorial-form" id="contact-form" novalidate>
+            <div class="form-field">
+              <label for="contact-name" class="form-label">Name</label>
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                class="form-input"
+                placeholder="Your full name"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="contact-email" class="form-label">Email</label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                class="form-input"
+                placeholder="name@domain.com"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message" class="form-label">Message</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="4"
+                class="form-input form-textarea"
+                placeholder="Brief note regarding a project, role, or inquiry"
+                required
+              ></textarea>
+            </div>
+
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+
+            <div class="form-actions">
+              <button type="submit" class="submit-btn">Send Message</button>
+            </div>
+          </form>
+
+          <div class="form-confirmation" id="form-confirmation" hidden aria-live="polite">
+            <span class="meta-label">Note Recorded</span>
+            <h3 class="confirmation-title">Thank you, <span id="confirm-sender"></span>.</h3>
+            <p class="confirmation-body">
+              Your message has been prepared cleanly. For immediate correspondence, you can also reach me directly at
+              <a href="mailto:aryan0srivastava24@gmail.com" id="confirm-direct-email">aryan0srivastava24@gmail.com</a>.
+            </p>
+            <button type="button" class="reset-form-btn" id="reset-form-btn">
+              Compose Another Note
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-copy">&copy; 2026 Aryan Srivastav</span>
+      <a href="#top" class="back-to-top">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
