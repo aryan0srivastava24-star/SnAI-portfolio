@@ -593,46 +593,6 @@ button {
   pointer-events: none;
 }
 
-.portrait-controls {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0.85rem;
-  z-index: 3;
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.3s var(--ease-weighted), transform 0.3s var(--ease-weighted);
-}
-
-.portrait-inner:hover .portrait-controls,
-.portrait-inner:focus-within .portrait-controls {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.photo-upload-btn,
-.photo-reset-btn {
-  background-color: var(--bg);
-  color: var(--text-primary);
-  border: 1px solid var(--border-strong);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.4rem 0.75rem;
-  cursor: pointer;
-  transition: background-color 0.25s var(--ease-weighted), color 0.25s var(--ease-weighted);
-}
-
-.photo-upload-btn:hover,
-.photo-reset-btn:hover {
-  background-color: var(--text-primary);
-  color: var(--bg);
-}
-
 .portrait-caption {
   display: flex;
   justify-content: space-between;

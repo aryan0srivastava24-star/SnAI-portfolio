@@ -1,14 +1,13 @@
 /* ==========================================================================
    Classical Editorial Portfolio — Client Script
-   Handles theme toggle, reading progress, scroll reveal, portrait upload,
-   contribution graph rendering, email copy, and contact form feedback.
+   Handles theme toggle, reading progress, scroll reveal, portrait fallback,
+   contribution graph rendering, email copy/edit, and contact form feedback.
    ========================================================================== */
 
 (function () {
   'use strict';
 
   var THEME_STORAGE_KEY = 'aryan-portfolio-theme';
-  var PHOTO_STORAGE_KEY = 'aryan-portfolio-photo';
   var EMAIL_STORAGE_KEY = 'aryan-portfolio-email';
   var DEFAULT_EMAIL = 'aryan0srivastava24@gmail.com';
 
@@ -154,13 +153,10 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Portrait Frame: Fallback Monogram + Upload to localStorage
+     5. Portrait Frame: Static ./profile.jpg with AS Monogram Fallback
      ------------------------------------------------------------------------ */
   var portraitInner = document.querySelector('.portrait-inner');
   var portraitImg = document.getElementById('portrait-img');
-  var photoUpload = document.getElementById('photo-upload');
-  var photoResetBtn = document.getElementById('photo-reset-btn');
-  var defaultPortraitSrc = './profile.jpg';
 
   function showFallback() {
     if (portraitInner) portraitInner.classList.add('is-fallback');
@@ -183,79 +179,9 @@
       showFallback();
     });
 
-    // Check saved custom portrait in localStorage
-    try {
-      var savedPhoto = localStorage.getItem(PHOTO_STORAGE_KEY);
-      if (savedPhoto) {
-        portraitImg.src = savedPhoto;
-        if (photoResetBtn) photoResetBtn.hidden = false;
-      } else if (portraitImg.complete && portraitImg.naturalWidth === 0) {
-        showFallback();
-      }
-    } catch (e) {}
-  }
-
-  function downscaleAndSaveImage(dataUrl) {
-    var img = new Image();
-    img.onload = function () {
-      var maxDim = 900;
-      var width = img.width;
-      var height = img.height;
-
-      if (width > maxDim || height > maxDim) {
-        if (width > height) {
-          height = Math.round((height * maxDim) / width);
-          width = maxDim;
-        } else {
-          width = Math.round((width * maxDim) / height);
-          height = maxDim;
-        }
-      }
-
-      var canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
-      var ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, width, height);
-
-      var compressed = canvas.toDataURL('image/jpeg', 0.86);
-      portraitImg.src = compressed;
-      hideFallback();
-      if (photoResetBtn) photoResetBtn.hidden = false;
-
-      try {
-        localStorage.setItem(PHOTO_STORAGE_KEY, compressed);
-      } catch (err) {
-        // Storage quota exceeded: keep image active in current session
-      }
-    };
-    img.src = dataUrl;
-  }
-
-  if (photoUpload && portraitImg) {
-    photoUpload.addEventListener('change', function (e) {
-      var file = e.target.files && e.target.files[0];
-      if (!file) return;
-
-      var reader = new FileReader();
-      reader.onload = function (loadEvent) {
-        if (loadEvent.target && typeof loadEvent.target.result === 'string') {
-          downscaleAndSaveImage(loadEvent.target.result);
-        }
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  if (photoResetBtn && portraitImg) {
-    photoResetBtn.addEventListener('click', function () {
-      try {
-        localStorage.removeItem(PHOTO_STORAGE_KEY);
-      } catch (e) {}
-      photoResetBtn.hidden = true;
-      if (photoUpload) photoUpload.value = '';
-      portraitImg.src = defaultPortraitSrc;
-    });
+    if (portraitImg.complete && portraitImg.naturalWidth === 0) {
+      showFallback();
+    }
   }
 
   /* ------------------------------------------------------------------------
